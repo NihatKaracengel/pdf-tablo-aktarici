@@ -1,0 +1,7 @@
+docling
+torch
+torchvision
+torchaudio
+pandas
+openpyxl
+pyinstaller

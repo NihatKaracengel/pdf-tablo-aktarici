@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.xlsx
+*.pdf
+build/
+dist/
+*.spec
