@@ -507,6 +507,10 @@ _OCR = {"lang": None}
 
 def setup_tesseract():
     import pytesseract
+    # setup.bat'ın indirdiği yerel dil verisi (tessdata/tur.traineddata) varsa onu kullan
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tessdata")
+    if os.path.isfile(os.path.join(local, "tur.traineddata")):
+        os.environ["TESSDATA_PREFIX"] = local
     cands = [shutil.which("tesseract"),
              r"C:\Program Files\Tesseract-OCR\tesseract.exe",
              r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",

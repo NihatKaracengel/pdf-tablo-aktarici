@@ -17,19 +17,44 @@ kaldırmak için yapılmıştır.
 - **Word:** gerçek Word tablosu, sayfa boyutu, kenar boşlukları, hizalama, girinti ve boşluklar
 - İsteğe bağlı: sayıları gerçek sayıya çevirme (`1.234,56`), düz metin (.txt) çıktısı
 
-## Kurulum
+## Hızlı kurulum (başka bilgisayarda)
 
-1. [Python 3.10+](https://www.python.org/downloads/) kurun.
-2. [Tesseract-OCR](https://github.com/UB-Mannheim/tesseract/wiki) kurun.
-   Kurulumda **"Additional language data"** altında **Turkish** seçeneğini işaretleyin.
-   (Aksi halde ç, ğ, ı, ö, ş, ü bozuk okunur.)
-3. Kütüphaneleri kurun:
+Gerekenler: [Python 3.10+](https://www.python.org/downloads/) (kurulumda **"Add python.exe to PATH"** işaretli olsun) ve [Git](https://git-scm.com/downloads).
+
+**Windows**
+
+```bat
+git clone https://github.com/NihatKaracengel/pdf-tablo-aktarici.git
+cd pdf-tablo-aktarici
+setup.bat
+run.bat
+```
+
+`setup.bat` bir kez çalışır ve şunları yapar: sanal ortam (`.venv`) oluşturur, `requirements.txt`'i kurar,
+Tesseract-OCR yoksa `winget` ile kurar, Türkçe + İngilizce dil verisini `tessdata/` klasörüne indirir.
+Sonra programı `run.bat` (çift tıklama) ile açarsınız. İnternet bağlantısı yalnızca kurulumda gerekir.
+
+**Linux / macOS**
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/KULLANICI_ADIN/pdf-tablo-aktarici.git
+cd pdf-tablo-aktarici
+./setup.sh
+./run.sh
 ```
+
+Güncellemek için: `git pull` (kütüphaneler değiştiyse ardından `setup.bat` / `./setup.sh` tekrar).
+
+### Elle kurulum
+
+1. Python 3.10+ ve [Tesseract-OCR](https://github.com/UB-Mannheim/tesseract/wiki) kurun
+   (kurulumda **Turkish** dil verisini işaretleyin).
+2. ```bash
+   python -m venv .venv
+   .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
+   pip install -r requirements.txt
+   python main.py
+   ```
 
 ## Kullanım
 
@@ -75,7 +100,7 @@ bu dosya türlerini varsayılan olarak dışarıda bırakır.
 
 | Hata | Çözüm |
 |------|-------|
-| `Tesseract-OCR bulunamadı` | Tesseract'ı kurun veya PATH'e ekleyin |
+| `Tesseract-OCR bulunamadı` | `setup.bat` çalıştırın veya Tesseract'ı elle kurun |
 | `Türkçe dil verisi yok` uyarısı | Tesseract'ı yeniden kurup **Turkish** dilini seçin |
 | `Eksik kütüphane` | `pip install -r requirements.txt` |
 | Çıktıda hata/kayma | Günlüğü ve örnek sayfayı (kişisel veriler kapatılmış) Issue olarak açın |
