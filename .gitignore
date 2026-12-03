@@ -1,7 +1,23 @@
+# Sanal ortam / önbellek
 .venv/
+venv/
 __pycache__/
-*.xlsx
-*.pdf
+*.pyc
 build/
 dist/
 *.spec
+
+# KİŞİSEL VERİ İÇEREBİLİR: işlenen evraklar ve çıktılar repoya girmesin
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.webp
+*_duzenlenebilir.*
